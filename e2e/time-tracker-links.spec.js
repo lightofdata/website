@@ -36,6 +36,12 @@ test.describe("Time Tracker links on the main page", () => {
   });
 
   test("no link points at a stub", async ({ page }) => {
-    await expect(page.locator('a[href*="time-tracker"]')).toHaveCount(0);
+    // The stubs only: this site's time-tracker*.html, relative or absolute.
+    const stub =
+      /^(?:\.?\/|https:\/\/lightofdata\.earth\/)?time-tracker[\w-]*\.html(?:[?#]|$)/;
+    const hrefs = await page
+      .locator("a[href]")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+    expect(hrefs.filter((href) => stub.test(href))).toEqual([]);
   });
 });
