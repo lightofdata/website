@@ -23,16 +23,19 @@ describe("Projects Section", () => {
         <div class="services">
           <div class="service">
             <h3>Time Tracker</h3>
-            <p>A privacy-focused time tracking application currently in testing.</p>
             <p>
-              Track your time efficiently with a clean, intuitive interface designed
-              for productivity.
+              Time tracking for freelancers and consultants who bill multiple
+              clients.
             </p>
-            <p style="margin-top: 1rem; font-style: italic; color: #666;">
-              Coming soon - Currently in beta testing
+            <p>
+              Track hours offline and export timesheets to PDF or CSV. With Pro,
+              each client gets their own Google Calendar.
+            </p>
+            <p class="service-note">
+              Available on the App Store and Google Play
             </p>
             <p style="margin-top: 0.5rem;">
-              <a href="/time-tracker-privacy.html" style="color: #1a6a7e; text-decoration: none; font-weight: 500;">
+              <a href="https://timetracker.lightofdata.earth/privacy/" style="color: #1a6a7e; text-decoration: none; font-weight: 500;">
                 Privacy Policy →
               </a>
             </p>
@@ -47,7 +50,7 @@ describe("Projects Section", () => {
           <span class="footer-item">Company #: 14811585</span>
           <span class="footer-separator">|</span>
           <span class="footer-item">
-            <a href="/time-tracker-privacy.html" style="color: inherit; text-decoration: none;">
+            <a href="https://timetracker.lightofdata.earth/privacy/" style="color: inherit; text-decoration: none;">
               Time Tracker Privacy
             </a>
           </span>
@@ -81,21 +84,21 @@ describe("Projects Section", () => {
       const projectsSection = document.getElementById("projects");
       const paragraphs = projectsSection.querySelectorAll("p");
 
-      const hasPrivacyDescription = Array.from(paragraphs).some((p) =>
-        p.textContent.includes("privacy-focused time tracking")
+      const hasDescription = Array.from(paragraphs).some((p) =>
+        p.textContent.includes("freelancers and consultants who bill multiple")
       );
-      const hasBetaMessage = Array.from(paragraphs).some((p) =>
-        p.textContent.includes("Coming soon")
+      const hasStoreMessage = Array.from(paragraphs).some((p) =>
+        p.textContent.includes("Available on the App Store and Google Play")
       );
 
-      expect(hasPrivacyDescription).toBe(true);
-      expect(hasBetaMessage).toBe(true);
+      expect(hasDescription).toBe(true);
+      expect(hasStoreMessage).toBe(true);
     });
 
     it("should have privacy policy link in project card", () => {
       const projectsSection = document.getElementById("projects");
       const privacyLink = projectsSection.querySelector(
-        'a[href="/time-tracker-privacy.html"]'
+        'a[href="https://timetracker.lightofdata.earth/privacy/"]'
       );
 
       expect(privacyLink).toBeTruthy();
@@ -131,7 +134,7 @@ describe("Projects Section", () => {
     it("should have Time Tracker privacy link in footer", () => {
       const footer = document.querySelector(".footer");
       const privacyLink = footer.querySelector(
-        'a[href="/time-tracker-privacy.html"]'
+        'a[href="https://timetracker.lightofdata.earth/privacy/"]'
       );
 
       expect(privacyLink).toBeTruthy();
@@ -141,7 +144,7 @@ describe("Projects Section", () => {
     it("should have footer link styled consistently", () => {
       const footer = document.querySelector(".footer");
       const privacyLink = footer.querySelector(
-        'a[href="/time-tracker-privacy.html"]'
+        'a[href="https://timetracker.lightofdata.earth/privacy/"]'
       );
 
       expect(privacyLink.style.color).toBe("inherit");
@@ -197,7 +200,9 @@ describe("Projects Section", () => {
     it("should have descriptive link text", () => {
       const privacyLink = document
         .getElementById("projects")
-        .querySelector('a[href="/time-tracker-privacy.html"]');
+        .querySelector(
+          'a[href="https://timetracker.lightofdata.earth/privacy/"]'
+        );
 
       // Link text should be descriptive, not just "click here"
       expect(privacyLink.textContent).toContain("Privacy Policy");
@@ -207,7 +212,9 @@ describe("Projects Section", () => {
     it("should have proper link styling for visibility", () => {
       const privacyLink = document
         .getElementById("projects")
-        .querySelector('a[href="/time-tracker-privacy.html"]');
+        .querySelector(
+          'a[href="https://timetracker.lightofdata.earth/privacy/"]'
+        );
 
       // Link should have visible styling (not default blue/purple)
       expect(privacyLink.style.color).toBe("rgb(26, 106, 126)"); // #1a6a7e
@@ -216,16 +223,13 @@ describe("Projects Section", () => {
   });
 
   describe("Content Requirements", () => {
-    it("should clearly indicate beta/testing status", () => {
+    // The app is in both stores, so the card must not still call it a beta
+    it("should not describe the app as unreleased", () => {
       const projectsSection = document.getElementById("projects");
       const content = projectsSection.textContent.toLowerCase();
 
-      const hasBetaIndicator =
-        content.includes("testing") ||
-        content.includes("beta") ||
-        content.includes("coming soon");
-
-      expect(hasBetaIndicator).toBe(true);
+      expect(content).not.toContain("beta");
+      expect(content).not.toContain("coming soon");
     });
 
     it("should emphasize privacy focus", () => {
@@ -238,12 +242,14 @@ describe("Projects Section", () => {
     it("should include call-to-action for privacy policy", () => {
       const projectsSection = document.getElementById("projects");
       const privacyLink = projectsSection.querySelector(
-        'a[href="/time-tracker-privacy.html"]'
+        'a[href="https://timetracker.lightofdata.earth/privacy/"]'
       );
 
       expect(privacyLink).toBeTruthy();
       expect(privacyLink.textContent).toBeTruthy();
-      expect(privacyLink.href).toContain("time-tracker-privacy.html");
+      expect(privacyLink.href).toContain(
+        "timetracker.lightofdata.earth/privacy/"
+      );
     });
   });
 });
